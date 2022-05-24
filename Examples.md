@@ -35,3 +35,36 @@ Settings file:
   }
 }
 ```
+
+## Setup react filetypes
+
+Configuration:
+
+```lua
+local project_settings = require('project-settings')
+local enable = project_settings.utils.enable
+local autocmd = vim.api.nvim_create_autocmd
+
+project_settings.setup({
+  allow = {
+    react = enable(function()
+      autocmd('filetype', {
+        pattern = 'javascript',
+        command = 'set filetype=javascriptreact'
+      })
+      autocmd('filetype', {
+        pattern = 'typescript',
+        command = 'set filetype=typescriptreact'
+      })
+    end)
+  }
+})
+```
+
+Settings file:
+
+```json
+{
+  "react": true
+}
+```
