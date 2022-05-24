@@ -43,16 +43,20 @@ Configuration:
 ```lua
 local project_settings = require('project-settings')
 local enable = project_settings.utils.enable
+local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
 project_settings.setup({
   allow = {
     react = enable(function()
+      local group = augroup('react_filetypes', {clear = true})
       autocmd('filetype', {
+        group = group,
         pattern = 'javascript',
         command = 'set filetype=javascriptreact'
       })
       autocmd('filetype', {
+        group = group,
         pattern = 'typescript',
         command = 'set filetype=typescriptreact'
       })
